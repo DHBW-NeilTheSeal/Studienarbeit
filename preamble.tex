@@ -44,6 +44,33 @@
 % Blocksatz und zusätzliche Textausrichtungen
 \usepackage{ragged2e}
 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FARBEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[table]{xcolor}
+
+% Allgemeine Farben
+\definecolor{magenta}{RGB}{226,0,116}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{darkblue}{rgb}{0.0,0.0,0.6}
+\definecolor{cyan}{rgb}{0.0,0.6,0.6}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+
+% Eclipse-Farbschema
+\definecolor{eclipseStrings}{RGB}{42,0,255}
+\definecolor{eclipseKeywords}{RGB}{127,0,85}
+
+% Quellcode-Farben
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{RGB}{245,245,245}
+\definecolor{numb}{RGB}{28,0,207}
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % TABELLEN
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -60,6 +87,14 @@
 % Tabellenzellen über mehrere Zeilen
 \usepackage{multirow}
 
+% Professionelle Tabellengestaltung
+\usepackage{booktabs}
+
+
+% Eigener Spaltentyp für vertikale Linien
+\newcolumntype{x}[1]{%
+    !{\centering\arraybackslash\vrule width #1}%
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % LISTEN UND AUFZÄHLUNGEN
@@ -78,6 +113,7 @@
 
 % Erweiterte mathematische Umgebungen und Befehle
 \usepackage{amsmath}
+\usepackage{amssymb}
 
 % Definition und Nummerierung von Sätzen, Definitionen etc.
 \usepackage[
@@ -95,23 +131,6 @@
 % Einfügen und Skalieren von Bildern
 \usepackage{graphicx}
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% FARBEN
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Erweiterte Farbunterstützung, auch für Tabellen
-\usepackage[table]{xcolor}
-
-% Eigene Farben
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-
-% Telekom-Magenta
-% RGB-Werte müssen zwischen 0 und 1 liegen.
-\definecolor{magenta}{RGB}{226,0,116}
-
-% Hintergrundfarbe für Code-Listings
-\definecolor{backcolour}{RGB}{245,245,245}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -141,6 +160,56 @@
     backgroundcolor=\color{backcolour},
 }
 
+% Deutsche Bezeichnungen
+\AtBeginDocument{
+    \renewcommand{\lstlistingname}{Listing}
+    \renewcommand{\lstlistlistingname}{Quellcodeverzeichnis}
+}
+
+% Java
+\lstdefinelanguage{CustomJava}{
+    language=Java,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{codegreen},
+    commentstyle=\color{codegray}\ttfamily,
+    morekeywords={@Override, this, super}
+}
+
+% Python
+\lstdefinelanguage{CustomPython}{
+    language=Python,
+    keywordstyle=\color{blue}\bfseries,
+    stringstyle=\color{codegreen},
+    commentstyle=\color{codegray}\ttfamily,
+    morekeywords={requests}
+}
+
+% XML
+\lstdefinelanguage{XML}{
+    stringstyle=\color{dkgreen},
+    morestring=[b]",
+    morecomment=[s][\color{dkgreen}]{<?}{?>},
+    morecomment=[s]{<!--}{-->},
+    keywordstyle=\color{blue},
+    morekeywords={root, id, href, revisionId, revisionHref}
+}
+
+% JSON
+\lstdefinelanguage{JSON}{
+    stringstyle=\color{eclipseKeywords},
+    morestring=[b]",
+    literate=
+        *{0}{{{\color{numb}0}}}{1}
+        {1}{{{\color{numb}1}}}{1}
+        {2}{{{\color{numb}2}}}{1}
+        {3}{{{\color{numb}3}}}{1}
+        {4}{{{\color{numb}4}}}{1}
+        {5}{{{\color{numb}5}}}{1}
+        {6}{{{\color{numb}6}}}{1}
+        {7}{{{\color{numb}7}}}{1}
+        {8}{{{\color{numb}8}}}{1}
+        {9}{{{\color{numb}9}}}{1}
+}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % LITERATURVERZEICHNIS
@@ -155,6 +224,7 @@
 
 % BibTeX-Datei
 \addbibresource{./quellen/quellen.bib}
+\addbibresource{./quellen/Studienarbeit.bib}
 
 
 % Formatierung des BibTeX-Schriftzugs
@@ -167,7 +237,7 @@
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% DOKUMENTSTRUKTUR
+% DOKUMENTSTRUKTUR UND VERZEICHNISSE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Einbinden einzelner LaTeX-Dateien als Subfiles
@@ -176,6 +246,9 @@
 % Verwaltung eines Abkürzungsverzeichnisses
 % printonlyused zeigt nur tatsächlich verwendete Abkürzungen
 \usepackage[printonlyused]{acronym}
+
+% Verzeichnisse im Inhaltsverzeichnis
+\usepackage[nottoc, notlof, notlot]{tocbibind}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -200,7 +273,12 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % THEOREME
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\usepackage[
+    thmmarks,
+    amsmath,
+    hyperref,
+    noconfig
+]{ntheorem}
 % Satz-Umgebung mit Nummerierung nach Abschnitt
 % Beispiel: Satz 2.1
 \newtheorem{satz}{Satz}[section]
@@ -209,23 +287,15 @@
 \theorembodyfont{\upshape}
 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% EIGENE TABELLENTYPEN
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\usepackage{tabularx}
-% Eigener Spaltentyp "x"
-\newcolumntype{x}[1]{%
-    !{\centering\arraybackslash\vrule width #1}%
-}
-%tabellen design
-\usepackage{booktabs}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % KOPF- UND FUSSZEILE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage{scrlayer-scrpage}
+
+% Referenz auf die letzte Seite
+\usepackage{lastpage}
 
 % Bestehende Kopf- und Fußzeilen entfernen
 \clearpairofpagestyles
