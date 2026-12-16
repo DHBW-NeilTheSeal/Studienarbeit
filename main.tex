@@ -140,80 +140,101 @@
     runcolor=cyan
   ]{hyperref}
 
+
+% Pakete und globale Einstellungen
+\input{preamble.tex}
+
 \begin{document}
-\begin{onehalfspacing}
+% ==============================================
+% TITELSEITE
+% ==============================================
+\subfile{sections/titlepage/titlepage.tex}
 
-  \colorlet{numb}{magenta!60!black}
-  \begin{titlepage}
-    \centering
-    \begin{minipage}[b]{0.35\textwidth}
-      \includegraphics[width=\linewidth]{images/DHBW-Logo.png}
-    \end{minipage}\hfill\par\vspace{1.3cm}
-    {\scshape\Large Studienarbeit\par}
-    \vspace{1cm}
-    {\huge\bfseries Unterstützt die Visualisierung von Quellenbezügen einer künstlichen
-      Intelligenz, Nutzer bei der Erkennung von KI-Halluzinationen?\par}
-    \vspace{2.5cm}
-    {\Large\itshape Leon Salenbacher und Rosalie Fischer\par}
-    \vspace{0.5cm}
-    {\large \today\par}
-    \vfill
-    \begin{table}[b]
-      \begin{center}
-        \begin{tabular}{rcl}
-          \large $Kurs$                 &  & $$\textsc{TINF24C}$$          \\
-          \large $Matrikelnummer$       &  & $$\textsc{8368668, 3045197}$$ \\
-          \large $Bearbeitungszeitraum$ &  & $$\textsc{12 Wochen}$$        \\
-          \large$Betreuer\, der \,DHBW$ &  & $$\textsc{Daniel Amor}$$      \\
-        \end{tabular}
-      \end{center}
-    \end{table}
-  \end{titlepage}
 
-  \author{Rosalie Fischer}
-  \subtitle{Studienarbeit}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \tableofcontents
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \listoffigures
-  \listoftables
-  \lstlistoflistings
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \addcontentsline{toc}{section}{Abkürzungsverzeichnis}
-  \section*{Abkürzungsverzeichnis}
-  \subfile{sections/abbreviations/abbreviations.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \addcontentsline{toc}{section}{Ehrenwörtliche Erklärung}
-  \section*{Ehrenwörtliche Erklärung}
-  \subfile{sections/erklaerung/erklaerung.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \addcontentsline{toc}{section}{Zusammenfassung/Abstract}
-  \section*{Zusammenfassung/Abstract}
-  \subfile{sections/abstract/abstract.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \newpage
-  \section{Einleitung}
-  \subfile{sections/introduction/introduction.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section{Grundlagen}
-  \subfile{sections/essentials/essentials.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section{Umsetzung}
-  \subfile{sections/implementation/implementation.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section{Diskussion}
-  \subfile{sections/discussion/discussion.tex}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \subsection{Mögliche Erweiterungen}\label{sec:Erweiterungen}
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-  \section{Schluss}
-  \subfile{sections/finish/finish.tex}
-  \printbibliography
-  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\end{onehalfspacing}
+
+% ==============================================
+% VERZEICHNISSE & Abstract - RÖMISCHE SEITENZAHLEN
+% ==============================================
+\pagenumbering{roman}
+
+
+% Inhaltsverzeichnis
+\newpage
+\tableofcontents
+\clearpage
+
+
+% Abbildungsverzeichnis
+\listoffigures
+
+
+% Tabellenverzeichnis
+\listoftables
+\clearpage
+
+
+% Quellcodeverzeichnis
+\lstlistoflistings
+\clearpage
+
+
+% Abkürzungsverzeichnis
+\subfile{sections/abbreviations/abbreviations.tex}
+\clearpage
+
+
+% Hinweise zur Nutzung von KI
+\subfile{sections/ki-use/ki-use.tex}
+\clearpage
+
+%Ehrenwörtlicheerklärung
+\subfile{sections/erklaerung/erklaerung.tex}
+\clearpage
+
+%Zusammenfassung / Abstract
+\subfile{sections/abstract/abstract.tex}
+\clearpage
+
+
+
+% ==============================================
+% HAUPTTEIL - ARABISCHE SEITENZAHLEN
+% ==============================================
+\pagenumbering{arabic}
+\colorlet{numb}{magenta!60!black}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subfile{sections/introduction/introduction.tex}
+\clearpage
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Grundlagen
+\subfile{sections/essentials/essentials.tex}
+\clearpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Umsetzung
+\subfile{sections/implementation/implementation.tex}
+\clearpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Diskussion
+\subfile{sections/discussion/discussion.tex}
+\clearpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Schluss
+\subfile{sections/finish/finish.tex}
+\clearpage
+
+
+% ==============================================
+% LITERATURVERZEICHNIS
+% ==============================================
+\printbibliography
 \end{document}
