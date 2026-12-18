@@ -292,7 +292,7 @@
 % KOPF- UND FUSSZEILE
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\usepackage{scrlayer-scrpage}
+\usepackage[headsepline]{scrlayer-scrpage}
 
 % Referenz auf die letzte Seite
 \usepackage{lastpage}
@@ -300,8 +300,29 @@
 % Bestehende Kopf- und Fußzeilen entfernen
 \clearpairofpagestyles
 
-% Zentrierte Seitenzahl
+% Kopfzeile
+% rechts: Logo
+\ohead{
+    \includegraphics[height=1cm]{images/DHBW-Logo.png}
+}
+
+% Mittig: Projekt und Titel
+\chead{
+    \textbf{Studienarbeit} \\
+    \small Halluzinationen von KI
+}
+
+% Rechts: Autor und Matrikelnummer
+\ihead{
+    Matr.-Nr.: \\ 8368668, 3045197
+}
+% Trennlinie unter der Kopfzeile
+\KOMAoptions{headsepline=true}
+
+
+% Fußzeile - Zentrierte Seitenzahl
 \cfoot*{\pagemark}
 
 % Seitenstil aktivieren
 \pagestyle{scrheadings}
+
