@@ -125,8 +125,29 @@ Die unabhängige Überprüfung der faktischen Korrektheit der Quellen selbst ist
 \end{table}
 
 
-\subsubsection{Gründe für Halluzinationen}
-Viele Gründe können bei einem \ac{llm} zu einer halluzinierten Antwort führen. Fünf gründe werden im folgenden hier aufgelistet:
+\subsubsection{Ursachen von Halluzinationen}
+\label{subsubsec:ursachen-von-halluzinationen}
+
+In einem Sprachmodell können verschiedene Faktoren zur entstehung von Halluzinationen beitragen. Ji et al. unterscheidet hierbei zwischen Ursachen, welche auf die verwendeten Trainingsdaten zurückzuführen sind, sowie Ursachen, die sich aus dem Training und der Inferenz des Modells ergeben. \autocite[5f]{jiSurveyHallucinationNatural2023}
+
+
+\paragraph{Daten bedingte Ursachen}
+\begin{itemize}
+    \item \textbf{Heuristic Data Collection:}
+          Bei der automatischen Erstellung von umfangreichen Trainingsdatensätzen werden Eingabe- und Zielinformationen teilweise anhand von heuristischen Verfahren einander zugeordnet. Dabei können Zieldaten Informationen erhalten, welche nicht durch die zugehörigen Eingabedaten gestützt werden. Das Modell kann somit lernen, Informationen unabhängig vom bereitgestellten Eingabekontext zu generieren. \autocite[5]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Innate Divergence:}
+          Innerhalb von bestimmten Anwendungsgebieten der \ac{nlg} besteht eine inhärente Abweichung zwischen den Eingabe- und Zielinformationen. Ein Beispiel ist hierbei ein offenes Dialogsystem, bei welchem zusätzliche Informationen gefordert sein können, um die generierte Antwort abwechslungsreicher oder Informativer gestalten zu können. Diese Eigenschaft der Trainingsdaten können allerdings die Entstehung extrinsischer Halluzinationen begünstigen. \autocite[6]{jiSurveyHallucinationNatural2023}
+\end{itemize}
+
+\paragraph{Trainings- und inferenzbedingte Ursachen}
+\begin{itemize}
+    \item \textbf{Imperfect Representation Learning:}
+          Ein Sprachmodell kann innerhalb des Trainings fehlerhafte zusammenhänge zwischen Informationen lernen. Sollten Eingabeinformationen unzureichend oder fehlerhaft repräsentiert sein, können daraus generierte Inhalte resultieren, welche nicht durch die bereitgestellten Informationen gestützt werden beziehungsweise davon abweichen. \autocite[6]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Erroneous Decoding:}
+
+\end{itemize}
 
 \begin{enumerate}
     \item \textbf{Fehlerhafte/unvollständige Trainingsdaten}
