@@ -1,11 +1,11 @@
 % !TEX root = ../../main.tex
 \subsection{Halluzinationen}
 \label{subsec:halluzinationen}
-Als Halluzinationen bezeichnet man im kontext von Large Language Models (LLMs) die generierung von Informationen, welche nicht auf den Trainingsdaten basieren.
+Als Halluzinationen bezeichnet man im Kontext von \acp{llm} die Generierung von Informationen, welche nicht auf den Trainingsdaten basieren.
 Diese Informationen können sprachlich plausibel und korrekt erscheinen, sind jedoch faktisch nicht durch die verwendeten Trainingsdaten gedeckt.
-Dieses Phänomen wird im bereich der Natural Language Generation (NLG) als Halluzination bezeichnet.\autocite[3]{jiSurveyHallucinationNatural2023}
+Dieses Phänomen wird im Bereich der \ac{nlg} als Halluzination bezeichnet.\autocite[3]{jiSurveyHallucinationNatural2023}
 \newline \noindent
-Desweiteren unterscheidet man zwischen zwei Arten von Halluzinationen:
+Des Weiteren unterscheidet man zwischen zwei Arten von Halluzinationen:
 \begin{itemize}
     \item \textbf{intrinsische Halluzinationen:}
           Eine intrinsische Halluzination ist ein generierter Inhalt, welcher im Widerspruch zu den Informationen der zugrunde liegenden Quelle steht. Dabei können einzelne Bestandteile der generierten Aussage durch die Quelle gestützt werden. Entscheidend für die Einordnung als intrinsische Halluzination ist jedoch, dass mindestens eine Information der Aussage dem Quelleninhalt widerspricht. \autocite[3]{jiSurveyHallucinationNatural2023}\newline
@@ -13,57 +13,57 @@ Desweiteren unterscheidet man zwischen zwei Arten von Halluzinationen:
     \item \textbf{Extrinsic Halluzinationen:} Hier kann der generierte Inhalt nicht durch die Quelle gestützt werden. \autocite[3]{jiSurveyHallucinationNatural2023}
 \end{itemize}
 
-Nutzer vertrauen stärker einer überkonfidenten erfundenen antwort. \autocite[13]{kalaiWhyLanguageModels2025}
+Nutzer*innen vertrauen stärker einer Überkonfidenten erfundenen Antwort. \autocite[13]{kalaiWhyLanguageModels2025}
 
 \subsubsection{Terminologie}
 %%%On faithfulness and factuality in abstractive summarization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics
 \begin{enumerate}
     \item Faithfulness: Informationen konsistent und korrekt aus den gegebenen Quellen wiedergeben. \autocite[5]{jiSurveyHallucinationNatural2023}
-    \item Factuality: Beschreibt die Faktische korrektheit des generierten Inhalts, basierend auf einem gegebenen Wissensstand.
-          Es beschreibt somit auch eine Faktenbasierte generierung der Antwort. Bei einem Factuality ist der fact als art 'Welt Wissen' zu verstehen. \autocite[5]{jiSurveyHallucinationNatural2023}
+    \item Factuality: Beschreibt die Faktische Korrektheit des generierten Inhalts, basierend auf einem gegebenen Wissensstand.
+          Es beschreibt somit auch eine Faktenbasierte Generierung der Antwort. Bei einem Factuality ist der Fakt, als Art 'Welt Wissen' zu verstehen. \autocite[5]{jiSurveyHallucinationNatural2023}
 
 
 \end{enumerate}
 \subsubsection{Gründe für Halluzinationen}
-Viele Gründe können bei einem LLM zu einer Halluzinatinierten Antwort führen. Fünf gründe hier aufgelistet:
+Viele Gründe können bei einem \ac{llm} zu einer halluzinierten Antwort führen. Fünf gründe werden im folgenden hier aufgelistet:
 
 \begin{enumerate}
     \item \textbf{Fehlerhafte/unvollständige Trainingsdaten}
-          Beim trainieren eines LLM's werden teilweise Heuristiv Data Collection eingesetzt. Diese methode sammelt und ordnet Trainingsdaten anhand eines vereinfachten Verfahrens oder nach Regeln zu.\autocite[5f]{jiSurveyHallucinationNatural2023} Konkret bedeutet dass, ein konkreter Datensatz aus beispielsweise einzelnen Wissenschaftlichen artikeln fasst die Artikel zusammen.
-          Somit steht dem LLM zur beantwortung beziehungsweise zur generierung einer antwort nur noch die vorab zusammengefassten texte zurverfügung. Dies hat zur folge das es abweichungen zwischen ursprünglicher quelle und der Referenzierten quelle des LLMs gibt.\autocite[5f]{jiSurveyHallucinationNatural2023}
-    \item \textbf{Interneswissen nicht ausreichend bzw. unvollständig}
+          Beim Trainieren eines \ac{llm} wird teilweise Heuristik Data Collection eingesetzt. Diese Methode sammelt und ordnet Trainingsdaten anhand eines vereinfachten Verfahrens oder nach Regeln zu.\autocite[5f]{jiSurveyHallucinationNatural2023} Konkret bedeutet dass, ein konkreter Datensatz aus beispielsweise einzelnen wissenschaftlichen Artikeln fasst die Artikel zusammen.
+          Somit steht dem \ac{llm} zur Beantwortung beziehungsweise zur Generierung einer Antwort nur noch die vorab zusammengefassten texte zur Verfügung. Dies hat zur Folge, dass es Abweichungen zwischen ursprünglicher quelle und der Referenzierten quelle des \ac{llm} gibt.\autocite[5f]{jiSurveyHallucinationNatural2023}
+    \item \textbf{Internes wissen nicht ausreichend beziehungsweise unvollständig}
     \item \textbf{}
     \item \textbf{}
 \end{enumerate}
 
 
 Note:
-- Relevanz nicht nur für nutzer sondern systeme die llms einsetzen und vollautomatisch laufen. Halluzinierte antworten können zu großen problemen führen.
+- Relevanz nicht nur für Nutzer*innen, sondern Systeme die \acp{llm} einsetzen und vollautomatisch laufen. Halluzinierte antworten können zu großen Problemen führen.
 
 \subsubsection{Halluzination from data}
-Halluzinationen können durch viele unterschiedliche gründe entstehen. Im folgenden führen wir diese auf und
+Halluzinationen können durch viele unterschiedliche gründe entstehen. Im Folgenden werden diese aufgeführt:
 
 \begin{enumerate}
     \item \textbf{Heuristic Data Collection}
     \item \textbf{Innate Divergence}
     \item \textbf{Imperfect Representation Learning}
-          Ein Encoder welcher ein falsches verständnis der zu verarbeitenden Daten hat. Er also zuvor einen falschen zusammenhang zwischen den trainingsdaten erlernt hat, führt schlussendlich zu abweichenden antworten, basierend auf dem gegebenen Input. \autocite[6]{jiSurveyHallucinationNatural2023}
+          Ein Encoder welcher ein falsches Verständnis der zu verarbeitenden Daten hat. Er also zuvor einen falschen Zusammenhang zwischen den Trainingsdaten erlernt hat, führt schlussendlich zu abweichenden antworten, basierend auf dem gegebenen Input. \autocite[6]{jiSurveyHallucinationNatural2023}
     \item \textbf{Enrroneus Decoding}
 
     \item \textbf{Exposure Bias}
-          Wird der decoder darauf trainiert, denn nächsten token vorherzusehen, basierend auf einer ground-truth prefix sequenz. Dies führt allerdings dazu, dass der nächste token basierend auf der historischen sequenz der vorangegangenen von ihm generierten antworten. Dieses problem wird deutlicher, wenn die Ziel sequent länger wird. \autocite[6]{jiSurveyHallucinationNatural2023}
+          Wird der Decoder darauf trainiert, denn nächsten Token vorherzusehen, basierend auf einer ground-truth Präfix Sequenz. Dies führt allerdings dazu, dass der nächste Token basierend auf der historischen Sequenz der vorangegangenen von ihm generierten antworten. Dieses Problem wird deutlicher, wenn die Zielsequenz länger wird. \autocite[6]{jiSurveyHallucinationNatural2023}
     \item \textbf{Parametric Knowledge Bias}
 \end{enumerate}
 
 \subsubsection{Zukunft}
-Frage: wird es in zukunft weiter halluzinationen geben? wird es weniger?
-Wird gefahr ggf. größer da vertrauen wächst und werden dadurch generierte inhalte seltener übrprüft und eine erkennung der halluzinierten antworten sinkt deshalb stärker?
+Frage: wird es in Zukunft weiter Halluzinationen geben? Wird es weniger?
+Wird die Gefahr gegebenenfalls größer da vertrauen wächst und werden dadurch generiert Inhalte seltener überprüft und eine Erkennung der halluzinierten antworten sinkt deshalb stärker?
 
 \subsubsection{Auswirkungen}
-Ein generierter Inhalt eines LLMs welcher Halluzinierte Inhalte enthält, kann zu einigen problemen führen. Entscheident für die tragweite der folgen ist die frühzeitige erkennung dieser Inhalte. In dieser arbeit Untersuchen wir dafür konkrete möglichkeiten, ob und wie effektiv Nutzer bei der erkennung halluzinierter Inhalte unterstützt werden können.
+Ein generierter Inhalt eines \ac{llm} welcher halluzinierten Inhalte enthält, kann zu einigen Problemen führen. Entscheidend für die Tragweite der folgen ist die frühzeitige Erkennung dieser Inhalte. In dieser Arbeit Untersuchen wir dafür konkrete Möglichkeiten, ob und wie effektiv Nutzer*innen bei der Erkennung halluzinierten Inhalte unterstützt werden können.
 
-Ein weiteres konkretes problem ist allerdings auch eine Halluzinierte antwort in einem vollautomatisierten prozess. Basieren beispiels weise verarbeitungsschritt auf einer generierten Antwort, führt dies ggf. zu einer falschen aktion auf basis der halluzinierten antwort. Als Beispiel, Ein autonomes auto fährt auf einer Straße und halluziniert ein Fußgänger welcher auf die Straße fällt und möchte diesem ausweichen und fährt deswegen leicht in den gegenverkehr. Daraus resultiert ein gefähliches szenario oder ein Unfall wegen eines fehlerhaft erkannten Fußgängers.
-Diese Probleme und Gefahren eines autonomen prozesses wird in dieser arbeit nicht weiterbetrachtet, diese arbeit fokusiert sich auf die Erkennbarkeit von halluziniert generierten Antworten von Endnutzern.
+Ein weiteres konkretes Problem ist allerdings auch eine halluzinierte Antwort in einem vollautomatisierten Prozess. Basieren beispielsweise Verarbeitungsschritt auf einer generierten Antwort, führt dies gegebenenfalls zu einer falschen Aktion auf Basis der halluzinierten Antwort. Als Beispiel, ein autonomes Auto fährt auf einer Straße und halluziniert ein Fußgänger, welcher auf die Straße fällt und möchte diesem ausweichen und fährt deswegen leicht in den Gegenverkehr. Daraus resultiert ein gefährliches Szenario oder ein Unfall wegen eines fehlerhaft erkannten Fußgängers.
+Diese Probleme und Gefahren eines autonomen Prozesses wird in dieser Arbeit nicht weiter betrachtet, diese Arbeit fokussiert sich auf die Erkennbarkeit von halluziniert generierten Antworten von Endnutzern.
 
 \begin{figure}[htbp]
     \centering
