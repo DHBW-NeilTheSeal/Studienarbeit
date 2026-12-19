@@ -1,29 +1,130 @@
 % !TEX root = ../../main.tex
 \subsection{Halluzinationen}
 \label{subsec:halluzinationen}
-Als Halluzinationen bezeichnet man im Kontext von \acp{llm} die Generierung von Informationen, welche nicht auf den Trainingsdaten basieren.
-Diese Informationen können sprachlich plausibel und korrekt erscheinen, sind jedoch faktisch nicht durch die verwendeten Trainingsdaten gedeckt.
-Dieses Phänomen wird im Bereich der \ac{nlg} als Halluzination bezeichnet.\autocite[3]{jiSurveyHallucinationNatural2023}
-\newline \noindent
-Des Weiteren unterscheidet man zwischen zwei Arten von Halluzinationen:
+
+\subsubsection{Definition und Klassifikation}
+\label{subsubsec:definition-und-klassifikation}
+Im Kontext der \ac{nlg} bezeichnet der Begriff Halluzination die Generierung von Inhalten, welche sachlich fehlerhaft, nicht durch die zugrunde liegenden Quellen gestützt oder mit diesen nicht vereinbar sind. Die Besonderheit von halluzinierten Inhalten ist, dass diese trotz der inhaltlichen Fehler sprachlich plausibel und überzeugend erscheinen können. Diese Eigenschaft erschwert die unmittelbare Identifikation von halluzinierten Inhalten durch Nutzer*innen.\autocite[3]{jiSurveyHallucinationNatural2023}
+
+Ji et al. unterscheiden zwischen zwei grundlegenden Arten von Halluzinationen:
+
 \begin{itemize}
-    \item \textbf{intrinsische Halluzinationen:}
-          Eine intrinsische Halluzination ist ein generierter Inhalt, welcher im Widerspruch zu den Informationen der zugrunde liegenden Quelle steht. Dabei können einzelne Bestandteile der generierten Aussage durch die Quelle gestützt werden. Entscheidend für die Einordnung als intrinsische Halluzination ist jedoch, dass mindestens eine Information der Aussage dem Quelleninhalt widerspricht. \autocite[3]{jiSurveyHallucinationNatural2023}\newline
-          Gogoulou et al. erweitern dabei diese Definition und betrachten generierte Aussagen bereits dann als intrinsische Halluzination, wenn sie sich nicht logisch aus dem Quellinhalt ableiten lassen. Dazu zählen neben widersprüchlichen Aussagen auch solche, die zusätzliche, durch die Quelle nicht gestützte Informationen enthalten. \autocite[1]{gogoulouCanLLMsDetect2025}
-    \item \textbf{Extrinsic Halluzinationen:} Hier kann der generierte Inhalt nicht durch die Quelle gestützt werden. \autocite[3]{jiSurveyHallucinationNatural2023}
+    \item \textbf{Intrinsische Halluzinationen:}
+          Unter einer intrinsischen Halluzination versteht man eine generierte Information, welche im Widerspruch zu den Informationen der zugrunde liegenden Quellen steht. Einzelne Bestandteile der Aussage können dabei tatsächlich von durch die Quelle gestützt werden. Entscheidend für die Klassifikation als intrinsische Halluzination ist, dass mindestens ein Bestandteil der Aussage dem Quelleninhalt widerspricht.\autocite[3]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Extrinsische Halluzinationen:}
+          Unter einer extrinsischen Halluzination versteht man, eine generierte Information, welche durch die zugrunde liegenden Quellen weder bestätigt noch widerlegt werden kann.
+          Eine extrinsische Halluzination muss dabei nicht zwingend faktisch falsch sein, um sie als solche zu klassifizieren. Eine extrinsische Klassifikation kann durchaus durch eine externe Information gestützt werden, entscheidend ist, dass sie nicht durch die zugrundeliegenden Quellen bestätigt oder widerlegt werden kann. \autocite[3]{jiSurveyHallucinationNatural2023}
 \end{itemize}
+
+In der Literatur besteht zum aktuellen Zeitpunkt noch keine einheitliche Definition von Halluzinationen. Je nach Anwendungsgebiet können unterschiedliche Kriterien zur Klassifikation herangezogen werden.
+
+Gogoulou et al. verwendet im Kontext der Paraphrasierung und maschinellen Übersetzung beispielsweise eine weitere Definition intrinsischer Halluzination. Auf Basis dieser Definition werden bereits generierte Aussagen als halluziniert klassifiziert, wenn diese nicht logisch aus dem zugrunde liegenden Quelleninhalt ableitbar sind. Diese Klassifikationskriterien umfassen somit nicht nur widersprüchliche Aussagen, sondern auch zusätzliche Informationen, welche nicht durch die Quellen gestützt werden. \autocite{gogoulouCanLLMsDetect2025}
+
+Da sich diese Arbeit auf die Überprüfbarkeit \ac{ki}-generierter Inhalte anhand von vorgegebenen Quellen fokussiert, wird im weiteren Verlauf die Klassifikation nach Ji et al. verwendet. In der Untersuchung werden hierbei sowohl intrinsische als auch extrinsische Halluzinationen auf ihre Erkennungsleistung untersucht.
+
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Beispiel zur Klassifikation von Halluzinationen}
+    \label{tab:beispiel-zur-klassifikation-von-halluzinationen}
+
+    \renewcommand{\arraystretch}{1.4}
+
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+
+        % Zugrunde liegende Quellen
+        \rowcolor{sourceBackground}
+        \multicolumn{2}{p{\dimexpr\textwidth-2\tabcolsep\relax}}
+        {\textbf{Zugrunde liegende Quelle} \par
+            Die Universität wurde 1974 gegründet und befindet sich in Stuttgart.
+        }                                                                         \\
+
+        \midrule
+
+        %Quellenkonforme Aussage
+        \textcolor{hallucinationGreen}{\textbf{Quellenkonform}} &
+        Die Universität wurde \textcolor{hallucinationGreen}{\textbf{1974}} gegründet. \newline
+                                                                                       {\small Die Aussage wird durch die Quelle gestützt.}
+        \\
+
+        \addlinespace[0.5em]
+
+        % Intrinsische Halluzination
+        \textcolor{hallucinationRed}{
+            \textbf{Intrinsisch}
+        }
+                                                                &
+        Die Universität wurde \textcolor{hallucinationRed}{\textbf{1985}} gegründet.
+        \newline
+        {\small Die Aussage widerspricht der Quelle.}
+
+        \\
+        \addlinespace[0.5em]
+
+
+        % Extrinsische Halluzination 
+        \textcolor{hallucinationOrange}{
+            \textbf{Extrinsisch}
+        }
+                                                                &
+        Die Universität hat \textcolor{hallucinationOrange}{\textbf{10.000 Studierende}}. \newline
+                                                                                          {\small Die Aussage ist anhand der Quelle nicht überprüfbar.} \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
 
 Nutzer*innen vertrauen stärker einer Überkonfidenten erfundenen Antwort. \autocite[13]{kalaiWhyLanguageModels2025}
 
-\subsubsection{Terminologie}
-%%%On faithfulness and factuality in abstractive summarization. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics
-\begin{enumerate}
-    \item Faithfulness: Informationen konsistent und korrekt aus den gegebenen Quellen wiedergeben. \autocite[5]{jiSurveyHallucinationNatural2023}
-    \item Factuality: Beschreibt die Faktische Korrektheit des generierten Inhalts, basierend auf einem gegebenen Wissensstand.
-          Es beschreibt somit auch eine Faktenbasierte Generierung der Antwort. Bei einem Factuality ist der Fakt, als Art 'Welt Wissen' zu verstehen. \autocite[5]{jiSurveyHallucinationNatural2023}
+\subsubsection{Abgrenzung von Faithfulness und Factuality}
+\label{subsubsec:abgrenzung-von-faithfulness-und-factuality}
+
+In der Literatur werden im Rahmen von Halluzinationen auch die Begriffe \textit{Faithfulness} und \textit{Factuality} genannt. Beide begriffe beschreiben dabei unterschiedliche Aspekte der inhaltlichen Qualität der generierten Informationen.
+\begin{itemize}
+    \item \textbf{Faithfulness (Quellentreue):}
+          Eine generierte Information wird als Quellentreu klassifiziert, wenn ihre Aussage aus den bereitgestellten Quellen ableitbar ist und sie diesen nicht widerspricht. Faithfulness beschreibt somit die Übereinstimmung der generierten Informationen mit den zugrunde liegenden Quellen.\autocite[5]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Factuality (faktische Korrektheit):}
+          Eine generierte Information wird als faktisch Korrekt klassifiziert, wenn ihre Aussage mit tatsächlichen Gegebenheiten beziehungsweise dem verfügbaren Weltwissen übereinstimmt. Die Klassifikation als faktisch korrekt ist somit unabhängig davon, ob eine Information in einer konkreten Quelle enthalten ist.\autocite[5]{jiSurveyHallucinationNatural2023}
+\end{itemize}
+
+Durch die Unterscheidung dieser beiden Klassifizierungen von \textit{Faithfulness} und \textit{Factuality}  ist deshalb relevant, da eine generierte Aussage faktisch korrekt sein kann, ohne durch die zugrunde liegende Quelle gestützt zu werden. Auf der anderen Seite, kann eine quellentreue Aussage faktisch falsch sein, sofern die zugrundeliegende Quelle fehlerhafte Informationen enthält. \autocite[5]{jiSurveyHallucinationNatural2023}
+
+In dieser Arbeit wird der Schwerpunkt auf die Quellentreue generierter Antworten gesetzt. Dabei wird untersucht, wie Nutzer*innen mithilfe von visualisierten Quellenbezügen erkennen können, ob eine generierte Aussage durch die bereitgestellten Quellen gestützt werden.
+
+Die unabhängige Überprüfung der faktischen Korrektheit der Quellen selbst ist dabei nicht Bestandteil der Untersuchung.
 
 
-\end{enumerate}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Zusammenhang zwischen Quellentreue und faktischer Korrektheit}
+    \label{tab:zusammenhang-zwischen-quellentreue-und-faktischer-korrektheit}
+
+    \renewcommand{\arraystretch}{1.4}
+
+    \begin{tabularx}{\textwidth}{lXX}
+        \toprule
+                                                                                        & \textbf{Faktisch korrekt} & \textbf{Faktisch Falsch} \\
+
+        \addlinespace[0.5em]
+        \textbf{Quellentreu}                                                            &
+        \textcolor{hallucinationGreen}{Korrekte Information aus einer korrekten Quelle} &
+        \textcolor{hallucinationOrange}{Korrekte Wiedergabe einer fehlerhaften Quelle}                                                         \\
+
+        \addlinespace[0.5em]
+        \textbf{Nicht quellentreu}                                                      &
+        \textcolor{hallucinationOrange}{Wahre, aber nicht quellengestützte Information} &
+        \textcolor{hallucinationRed}{Falsche, nicht quellengestützte Information}                                                              \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
 \subsubsection{Gründe für Halluzinationen}
 Viele Gründe können bei einem \ac{llm} zu einer halluzinierten Antwort führen. Fünf gründe werden im folgenden hier aufgelistet:
 
