@@ -1,0 +1,84 @@
+% !TEX root = ../../main.tex
+
+\subsection{Forschungsfrage}
+\label{subsec:forschungsfrage}
+Im Rahmen dieser Arbeit wird die folgende Forschungsfrage untersucht:
+
+\begin{quote}
+    Inwiefern unterstützt die Visualisierung von Quellenbezügen Nutzer*innen bei der Erkennung von Halluzinationen in \ac{ki}-generierten Antworten?
+\end{quote}
+
+\subsection{Hypothese}
+\label{subsec:hypothese}
+
+Auf Basis der in \autoref{subsec:forschungsfrage} aufgestellten Forschungsfrage werden die in \autoref{tab:hypothesen} dargestellten Hypothesen abgeleitet. Die Hypothesen lassen sich in zwei Kategorien unterteilen: den Einfluss der Visualisierung auf die Erkennungsleistung und die wahrgenommene Nachvollziehbarkeit sowie das Nutzer*innenverhalten und die subjektive Selbsteinschätzung der Nutzer*innen
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Übersicht der Forschungshypothesen}
+    \label{tab:hypothesen}
+
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+        \textbf{ID}                    & \textbf{Hypothese}                                                                                                             \\
+
+        \midrule
+
+        \multicolumn{2}{l}{
+            \textit{Einfluss der Visualisierung}
+        }                                                                                                                         \\
+        \addlinespace
+        $H_1$      \label{hypothese:1} &
+        Nutzer*innen erkennen Halluzinationen in \ac{ki}-generierten Antworten mit Visualisierung von Quellenbezügen zuverlässiger als ohne eine solche Visualisierung. \\
+
+        \addlinespace
+
+        $H_2$    \label{hypothese:2}   &
+        Nutzer*innen bewerten die Nachvollziehbarkeit \ac{ki}-generierter Antworten mit Visualisierung von Quellenbezügen höher als ohne eine solche Visualisierung.
+        \\
+
+        \midrule
+
+        \multicolumn{2}{l}{
+            \textit{Nutzer*innenverhalten und Selbsteinschätzung}
+        }                                                                                                        \\
+        \addlinespace
+
+        \addlinespace
+        $H_3$ \label{hypothese:3}      &
+        Nutzer*innen geben an, \ac{ki}-generierte Antworten überwiegend ohne weiterführende kritische Prüfung zu übernehmen.
+        \\
+
+        \addlinespace
+        $H_4$ \label{hypothese:4}      &
+        Die subjektiv eingeschätzte Fähigkeit der Nutzer*innen zur Erkennung von Halluzinationen liegt über ihrer objektiv gemessenen Erkennungsleistung.
+        \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\paragraph{Objektive Erkennungsleistung}
+Die Nutzer*innen erhalten \ac{ki}-generierte Antworten und müssen beurteilen, welche der Aussagen halluziniert sind. Hierbei ergeben sich die vier möglichen Fälle, die in \autoref{tab:konfusionsmatrix} dargestellt sind.
+
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Konfusionsmatrix}
+    \label{tab:konfusionsmatrix}
+
+    \begin{tabularx}{\textwidth}{|l|C|C|}
+        \hline
+                                    & \textbf{Als halluziniert \newline eingestuft}
+                                    & \textbf{Als nicht halluziniert \newline eingestuft}                                                             \\
+        \hline
+
+        \textbf{Halluziniert}       & \textbf{\acs{tp}} \newline Richtig erkannt              & \textbf{\acs{fn}} \newline Übersehen                  \\
+        \hline
+
+        \textbf{Nicht halluziniert} & \textbf{\acs{fp}}           \newline Fälschlich erkannt & \textbf{\acs{tn}}         \newline Richtig zugeordnet \\
+        \hline
+    \end{tabularx}
+\end{table}
