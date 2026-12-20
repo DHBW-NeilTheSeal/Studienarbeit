@@ -1,48 +1,53 @@
-\documentclass[12pt]{scrartcl}
+\documentclass[a4paper, 12pt, bibliography=totoc, listof=totoc]{scrartcl}
 
-
-% Pakete und globale Einstellungen
-\input{preamble.tex}
-\input{config/command.tex}
+% ==================================================
+% KONFIGURATION
+% ==================================================
+\input{config/packages.tex}
+\input{config/metadata.tex}
+\input{config/color.tex}
+\input{config/layout.tex}
+\input{config/header-footer.tex}
+\input{config/commands.tex}
+\input{config/bibliography.tex}
+\input{config/listings.tex}
+\input{config/pdfmetadata.tex}
 
 \begin{document}
 % ==============================================
 % TITELSEITE
 % ==============================================
 \subfile{sections/titlepage/titlepage.tex}
-
-
+% PDF-Seitenanker vorübergehend deaktivieren
+\hypersetup{pageanchor=false}
+\clearpage
 
 % ==============================================
 % VERZEICHNISSE & Abstract - RÖMISCHE SEITENZAHLEN
 % ==============================================
 \pagenumbering{roman}
+% PDF-Seitenanker wieder aktivieren
+\hypersetup{pageanchor=true}
 
 
 % Inhaltsverzeichnis
-\newpage
 \tableofcontents
 \clearpage
 
-
 % Abbildungsverzeichnis
 \listoffigures
-
 
 % Tabellenverzeichnis
 \listoftables
 \clearpage
 
-
 % Quellcodeverzeichnis
 \lstlistoflistings
 \clearpage
 
-
 % Abkürzungsverzeichnis
 \subfile{sections/abbreviations/abbreviations.tex}
 \clearpage
-
 
 % Hinweise zur Nutzung von KI
 \subfile{sections/ki-use/ki-use.tex}
@@ -57,37 +62,27 @@
 \clearpage
 
 
-
 % ==============================================
 % HAUPTTEIL - ARABISCHE SEITENZAHLEN
 % ==============================================
 \pagenumbering{arabic}
 
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Einleitung
 \subfile{sections/01-introduction/introduction.tex}
 \clearpage
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Grundlagen
 \subfile{sections/02-essentials/essentials.tex}
 \clearpage
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Umsetzung
 \subfile{sections/03-implementation/implementation.tex}
 \clearpage
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Diskussion
 \subfile{sections/04-discussion/discussion.tex}
 \clearpage
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Schluss
 \subfile{sections/05-finish/finish.tex}
 \clearpage
@@ -97,4 +92,6 @@
 % LITERATURVERZEICHNIS
 % ==============================================
 \printbibliography
+
+
 \end{document}

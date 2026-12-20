@@ -1,0 +1,127 @@
+% !TEX root = ../main.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SPRACHE UND SCHRIFT
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% UTF-8-Zeichenkodierung der Quelldateien
+\usepackage[utf8]{inputenc}
+
+% Deutsche Silbentrennung, Übersetzungen und Typografie
+\usepackage[ngerman]{babel}
+
+% T1-Schriftkodierung für korrekte Darstellung europäischer Zeichen
+\usepackage[T1]{fontenc}
+
+% Latin-Modern-Schrift
+\usepackage{lmodern}
+% Sprachabhängige Anführungszeichen
+\usepackage{csquotes}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SEITENLAYOUT UND ABSTÄNDE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Einstellung von Seitenrändern und Papierformat
+\usepackage{geometry}
+
+% Ermöglicht die Einstellung des Zeilenabstands
+\usepackage{setspace}
+
+\usepackage{scrlayer-scrpage}
+
+% Blocksatz und zusätzliche Textausrichtungen
+\usepackage{ragged2e}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TABELLEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Tabellen mit automatisch angepasster Spaltenbreite
+\usepackage{tabularx}
+
+% Tabellen über mehrere Seiten
+\usepackage{longtable}
+
+% Erweiterte Tabellenfunktionen und eigene Spaltentypen
+\usepackage{array}
+
+% Tabellenzellen über mehrere Zeilen
+\usepackage{multirow}
+
+%tabellen design
+\usepackage{booktabs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% LISTEN UND AUFZÄHLUNGEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[shortlabels]{enumitem}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MATHEMATIK UND THEOREME
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Erweiterte mathematische Umgebungen und Befehle
+\usepackage{amsmath}
+% Erweiterte Theorem-Umgebungen
+\usepackage[
+    thmmarks,
+    amsmath,
+    hyperref,
+    noconfig
+]{ntheorem}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% BILDER UND GRAFIKEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{caption}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% FARBEN
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage[table]{xcolor}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% QUELLCODE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Quellcode mit Syntax-Highlighting über Pygments
+% Benötigt bei pdflatex normalerweise -shell-escape
+\usepackage{minted}
+
+% Quellcode direkt mit LaTeX darstellen
+\usepackage{listings}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DOKUMENTSTRUKTUR
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\usepackage{subfiles}
+
+% Verwaltung eines Abkürzungsverzeichnisses
+% printonlyused zeigt nur tatsächlich verwendete Abkürzungen
+\usepackage[printonlyused]{acronym}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% URLs UND HYPERLINKS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Verbesserte Zeilenumbrüche von URLs
+\usepackage{xurl}
+
+% Klickbare Verweise und Hyperlinks
+\usepackage{hyperref}
+
