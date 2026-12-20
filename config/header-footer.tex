@@ -1,0 +1,76 @@
+% !TEX root = ../main.tex
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% KOPF- UND FUSSZEILE
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Logo-Pfad für Subfiles auflösen
+\edef\HeaderUniversityLogo{\subfix{\UniversityLogo}}
+
+% Hochschullogo mit Fallback
+\newcommand{\HeaderLogo}{%
+    \IfFileExists{\HeaderUniversityLogo}{%
+        \includegraphics[
+            height=1cm,
+            width=\linewidth,
+            keepaspectratio
+        ]{\HeaderUniversityLogo}%
+    }{%
+        \UniversityShortName%
+    }%
+}
+
+
+% Bestehende Kopf- und Fußzeilen entfernen
+\clearpairofpagestyles
+
+
+
+% ==================================================
+% KOPFZEILE
+% ==================================================
+
+\ihead{%
+    \makebox[\textwidth][l]{%
+        % Links: Autor und Matrikelnummer
+        \parbox[c]{0.29\textwidth}{%
+            \setstretch{1}
+            \raggedright
+            Matr.-Nr.
+            \\
+            \MatriculationNumber
+        }%
+        \hfill
+        % Mitte: Dokumenttyp und Titel
+        \parbox[c]{0.42\textwidth}{%
+            \setstretch{1}
+            \centering
+            \DocumentType\\
+            \ShortTitle
+        }%
+        \hfill
+        % Rechts: Hochschullogo
+        \parbox[c]{0.23\textwidth}{%
+            \raggedleft
+            \HeaderLogo
+        }%
+    }%
+}
+
+% ==================================================
+% FUSSZEILE
+% ==================================================
+
+\cfoot*{\pagemark}
+
+
+% ==================================================
+% SEITENSTIL
+% ==================================================
+
+\KOMAoptions{
+    headsepline=true,
+    plainheadsepline=false,
+    footsepline=false
+}
+
+\pagestyle{scrheadings}

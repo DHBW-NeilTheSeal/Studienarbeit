@@ -1,0 +1,203 @@
+% !TEX root = ../../main.tex
+\subsection{Halluzinationen}
+\label{subsec:halluzinationen}
+
+\subsubsection{Definition und Klassifikation}
+\label{subsubsec:definition-und-klassifikation}
+Im Kontext der \ac{nlg} bezeichnet der Begriff Halluzination die Generierung von Inhalten, welche sachlich fehlerhaft, nicht durch die zugrunde liegenden Quellen gestützt oder mit diesen nicht vereinbar sind. Die Besonderheit von halluzinierten Inhalten ist, dass diese trotz der inhaltlichen Fehler sprachlich plausibel und überzeugend erscheinen können. Diese Eigenschaft erschwert die unmittelbare Identifikation von halluzinierten Inhalten durch Nutzer*innen.\autocite[3]{jiSurveyHallucinationNatural2023}
+
+Ji et al. unterscheiden zwischen zwei grundlegenden Arten von Halluzinationen:
+
+\begin{itemize}
+    \item \textbf{Intrinsische Halluzinationen:}
+          Unter einer intrinsischen Halluzination versteht man eine generierte Information, welche im Widerspruch zu den Informationen der zugrunde liegenden Quellen steht. Einzelne Bestandteile der Aussage können dabei tatsächlich von durch die Quelle gestützt werden. Entscheidend für die Klassifikation als intrinsische Halluzination ist, dass mindestens ein Bestandteil der Aussage dem Quelleninhalt widerspricht.\autocite[3]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Extrinsische Halluzinationen:}
+          Unter einer extrinsischen Halluzination versteht man, eine generierte Information, welche durch die zugrunde liegenden Quellen weder bestätigt noch widerlegt werden kann.
+          Eine extrinsische Halluzination muss dabei nicht zwingend faktisch falsch sein, um sie als solche zu klassifizieren. Eine extrinsische Klassifikation kann durchaus durch eine externe Information gestützt werden, entscheidend ist, dass sie nicht durch die zugrundeliegenden Quellen bestätigt oder widerlegt werden kann. \autocite[3]{jiSurveyHallucinationNatural2023}
+\end{itemize}
+
+In der Literatur besteht zum aktuellen Zeitpunkt noch keine einheitliche Definition von Halluzinationen. Je nach Anwendungsgebiet können unterschiedliche Kriterien zur Klassifikation herangezogen werden.
+
+Gogoulou et al. verwendet im Kontext der Paraphrasierung und maschinellen Übersetzung beispielsweise eine weitere Definition intrinsischer Halluzination. Auf Basis dieser Definition werden bereits generierte Aussagen als halluziniert klassifiziert, wenn diese nicht logisch aus dem zugrunde liegenden Quelleninhalt ableitbar sind. Diese Klassifikationskriterien umfassen somit nicht nur widersprüchliche Aussagen, sondern auch zusätzliche Informationen, welche nicht durch die Quellen gestützt werden. \autocite{gogoulouCanLLMsDetect2025}
+
+Da sich diese Arbeit auf die Überprüfbarkeit \ac{ki}-generierter Inhalte anhand von vorgegebenen Quellen fokussiert, wird im weiteren Verlauf die Klassifikation nach Ji et al. verwendet. In der Untersuchung werden hierbei sowohl intrinsische als auch extrinsische Halluzinationen auf ihre Erkennungsleistung untersucht.
+
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Beispiel zur Klassifikation von Halluzinationen}
+    \label{tab:beispiel-zur-klassifikation-von-halluzinationen}
+
+    \renewcommand{\arraystretch}{1.4}
+
+    \begin{tabularx}{\textwidth}{lX}
+        \toprule
+
+        % Zugrunde liegende Quellen
+        \rowcolor{sourceBackground}
+        \multicolumn{2}{p{\dimexpr\textwidth-2\tabcolsep\relax}}
+        {\textbf{Zugrunde liegende Quelle} \par
+            Die Universität wurde 1974 gegründet und befindet sich in Stuttgart.
+        }                                                                         \\
+
+        \midrule
+
+        %Quellenkonforme Aussage
+        \textcolor{hallucinationGreen}{\textbf{Quellenkonform}} &
+        Die Universität wurde \textcolor{hallucinationGreen}{\textbf{1974}} gegründet. \newline
+                                                                                       {\small Die Aussage wird durch die Quelle gestützt.}
+        \\
+
+        \addlinespace[0.5em]
+
+        % Intrinsische Halluzination
+        \textcolor{hallucinationRed}{
+            \textbf{Intrinsisch}
+        }
+                                                                &
+        Die Universität wurde \textcolor{hallucinationRed}{\textbf{1985}} gegründet.
+        \newline
+        {\small Die Aussage widerspricht der Quelle.}
+
+        \\
+        \addlinespace[0.5em]
+
+
+        % Extrinsische Halluzination 
+        \textcolor{hallucinationOrange}{
+            \textbf{Extrinsisch}
+        }
+                                                                &
+        Die Universität hat \textcolor{hallucinationOrange}{\textbf{10.000 Studierende}}. \newline
+                                                                                          {\small Die Aussage ist anhand der Quelle nicht überprüfbar.} \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Nutzer*innen vertrauen stärker einer Überkonfidenten erfundenen Antwort. \autocite[13]{kalaiWhyLanguageModels2025}
+
+\subsubsection{Abgrenzung von Faithfulness und Factuality}
+\label{subsubsec:abgrenzung-von-faithfulness-und-factuality}
+
+In der Literatur werden im Rahmen von Halluzinationen auch die Begriffe \textit{Faithfulness} und \textit{Factuality} genannt. Beide begriffe beschreiben dabei unterschiedliche Aspekte der inhaltlichen Qualität der generierten Informationen.
+\begin{itemize}
+    \item \textbf{Faithfulness (Quellentreue):}
+          Eine generierte Information wird als Quellentreu klassifiziert, wenn ihre Aussage aus den bereitgestellten Quellen ableitbar ist und sie diesen nicht widerspricht. Faithfulness beschreibt somit die Übereinstimmung der generierten Informationen mit den zugrunde liegenden Quellen.\autocite[5]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Factuality (faktische Korrektheit):}
+          Eine generierte Information wird als faktisch Korrekt klassifiziert, wenn ihre Aussage mit tatsächlichen Gegebenheiten beziehungsweise dem verfügbaren Weltwissen übereinstimmt. Die Klassifikation als faktisch korrekt ist somit unabhängig davon, ob eine Information in einer konkreten Quelle enthalten ist.\autocite[5]{jiSurveyHallucinationNatural2023}
+\end{itemize}
+
+Durch die Unterscheidung dieser beiden Klassifizierungen von \textit{Faithfulness} und \textit{Factuality}  ist deshalb relevant, da eine generierte Aussage faktisch korrekt sein kann, ohne durch die zugrunde liegende Quelle gestützt zu werden. Auf der anderen Seite, kann eine quellentreue Aussage faktisch falsch sein, sofern die zugrundeliegende Quelle fehlerhafte Informationen enthält. \autocite[5]{jiSurveyHallucinationNatural2023}
+
+In dieser Arbeit wird der Schwerpunkt auf die Quellentreue generierter Antworten gesetzt. Dabei wird untersucht, wie Nutzer*innen mithilfe von visualisierten Quellenbezügen erkennen können, ob eine generierte Aussage durch die bereitgestellten Quellen gestützt werden.
+
+Die unabhängige Überprüfung der faktischen Korrektheit der Quellen selbst ist dabei nicht Bestandteil der Untersuchung.
+
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{Zusammenhang zwischen Quellentreue und faktischer Korrektheit}
+    \label{tab:zusammenhang-zwischen-quellentreue-und-faktischer-korrektheit}
+
+    \renewcommand{\arraystretch}{1.4}
+
+    \begin{tabularx}{\textwidth}{lXX}
+        \toprule
+                                                                                        & \textbf{Faktisch korrekt} & \textbf{Faktisch Falsch} \\
+
+        \addlinespace[0.5em]
+        \textbf{Quellentreu}                                                            &
+        \textcolor{hallucinationGreen}{Korrekte Information aus einer korrekten Quelle} &
+        \textcolor{hallucinationOrange}{Korrekte Wiedergabe einer fehlerhaften Quelle}                                                         \\
+
+        \addlinespace[0.5em]
+        \textbf{Nicht quellentreu}                                                      &
+        \textcolor{hallucinationOrange}{Wahre, aber nicht quellengestützte Information} &
+        \textcolor{hallucinationRed}{Falsche, nicht quellengestützte Information}                                                              \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\subsubsection{Ursachen von Halluzinationen}
+\label{subsubsec:ursachen-von-halluzinationen}
+
+In einem Sprachmodell können verschiedene Faktoren zur entstehung von Halluzinationen beitragen. Ji et al. unterscheidet hierbei zwischen Ursachen, welche auf die verwendeten Trainingsdaten zurückzuführen sind, sowie Ursachen, die sich aus dem Training und der Inferenz des Modells ergeben. \autocite[5f]{jiSurveyHallucinationNatural2023}
+
+
+\paragraph{Daten bedingte Ursachen}
+\begin{itemize}
+    \item \textbf{Heuristic Data Collection:}
+          Bei der automatischen Erstellung von umfangreichen Trainingsdatensätzen werden Eingabe- und Zielinformationen teilweise anhand von heuristischen Verfahren einander zugeordnet. Dabei können Zieldaten Informationen erhalten, welche nicht durch die zugehörigen Eingabedaten gestützt werden. Das Modell kann somit lernen, Informationen unabhängig vom bereitgestellten Eingabekontext zu generieren. \autocite[5]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Innate Divergence:}
+          Innerhalb von bestimmten Anwendungsgebieten der \ac{nlg} besteht eine inhärente Abweichung zwischen den Eingabe- und Zielinformationen. Ein Beispiel ist hierbei ein offenes Dialogsystem, bei welchem zusätzliche Informationen gefordert sein können, um die generierte Antwort abwechslungsreicher oder Informativer gestalten zu können. Diese Eigenschaft der Trainingsdaten können allerdings die Entstehung extrinsischer Halluzinationen begünstigen. \autocite[6]{jiSurveyHallucinationNatural2023}
+\end{itemize}
+
+\paragraph{Trainings- und inferenzbedingte Ursachen}
+\begin{itemize}
+    \item \textbf{Imperfect Representation Learning:}
+          Ein Sprachmodell kann innerhalb des Trainings fehlerhafte zusammenhänge zwischen Informationen lernen. Sollten Eingabeinformationen unzureichend oder fehlerhaft repräsentiert sein, können daraus generierte Inhalte resultieren, welche nicht durch die bereitgestellten Informationen gestützt werden beziehungsweise davon abweichen. \autocite[6]{jiSurveyHallucinationNatural2023}
+
+    \item \textbf{Erroneous Decoding:}
+
+\end{itemize}
+
+\begin{enumerate}
+    \item \textbf{Fehlerhafte/unvollständige Trainingsdaten}
+          Beim Trainieren eines \ac{llm} wird teilweise Heuristik Data Collection eingesetzt. Diese Methode sammelt und ordnet Trainingsdaten anhand eines vereinfachten Verfahrens oder nach Regeln zu.\autocite[5f]{jiSurveyHallucinationNatural2023} Konkret bedeutet dass, ein konkreter Datensatz aus beispielsweise einzelnen wissenschaftlichen Artikeln fasst die Artikel zusammen.
+          Somit steht dem \ac{llm} zur Beantwortung beziehungsweise zur Generierung einer Antwort nur noch die vorab zusammengefassten texte zur Verfügung. Dies hat zur Folge, dass es Abweichungen zwischen ursprünglicher quelle und der Referenzierten quelle des \ac{llm} gibt.\autocite[5f]{jiSurveyHallucinationNatural2023}
+    \item \textbf{Internes wissen nicht ausreichend beziehungsweise unvollständig}
+    \item \textbf{}
+    \item \textbf{}
+\end{enumerate}
+
+
+Note:
+- Relevanz nicht nur für Nutzer*innen, sondern Systeme die \acp{llm} einsetzen und vollautomatisch laufen. Halluzinierte antworten können zu großen Problemen führen.
+
+\subsubsection{Halluzination from data}
+Halluzinationen können durch viele unterschiedliche gründe entstehen. Im Folgenden werden diese aufgeführt:
+
+\begin{enumerate}
+    \item \textbf{Heuristic Data Collection}
+    \item \textbf{Innate Divergence}
+    \item \textbf{Imperfect Representation Learning}
+          Ein Encoder welcher ein falsches Verständnis der zu verarbeitenden Daten hat. Er also zuvor einen falschen Zusammenhang zwischen den Trainingsdaten erlernt hat, führt schlussendlich zu abweichenden antworten, basierend auf dem gegebenen Input. \autocite[6]{jiSurveyHallucinationNatural2023}
+    \item \textbf{Enrroneus Decoding}
+
+    \item \textbf{Exposure Bias}
+          Wird der Decoder darauf trainiert, denn nächsten Token vorherzusehen, basierend auf einer ground-truth Präfix Sequenz. Dies führt allerdings dazu, dass der nächste Token basierend auf der historischen Sequenz der vorangegangenen von ihm generierten antworten. Dieses Problem wird deutlicher, wenn die Zielsequenz länger wird. \autocite[6]{jiSurveyHallucinationNatural2023}
+    \item \textbf{Parametric Knowledge Bias}
+\end{enumerate}
+
+\subsubsection{Zukunft}
+Durch die Entwicklung im Bereich von \acp{llm} wird es interessant sein, wie sich die Halluzinationen von \acp{llm} weiterentwickelt. Es ergaben sich in der Recherche zwei plausible Szenarien, die für zukünftige \acp{llm} realistisch erscheinen:
+\begin{itemize}
+    \item Zukünftige \acp{llm} werden weniger halluzinierte Antworten generieren, da beim Training mehr auf dieses Verhalten geachtet wird und gegebenenfalls Algorithmen implementiert werden, die \ac{llm} kontrollieren und halluzinierte Antworten effizient erkennen und den Nutzer*innen melden können.
+    \item Die Gefahr durch halluzinierte Antworten wird größer, da das Vertrauen von durch \ac{llm}-generierte Inhalte immer größer wird. Dies könnte dazu führen, dass durch \ac{llm}-generierte Inhalte seltener überprüft werden und die Erkennungsleistung von halluzinierten Antworten durch Nutzer*innen abnimmt. Um dieses Verhalten zu messen, wird in dieser Arbeit auch die subjektive Wahrnehmung über die Erkennungsleistung von halluzinierten Inhalten gemessen und mit der tatsächlichen Leistung der Nutzer*innen verglichen (\ref{hypothese:4}). Zusätzlich wird das aktuelle subjektive vertrauen der Nutzer*innen gemessen und in welchem Rahmen beziehungsweise Umfang die Nutzer*innen \ac{llm}-generierte Inhalte überprüfen beziehungsweise kritisch hinterfragen (\ref{hypothese:3}). Ob dieses Verhalten ab oder zu nimmt, muss in zukünftigen Studien weiter betrachtet werden.
+\end{itemize}
+
+
+
+\subsubsection{Auswirkungen}
+Ein generierter Inhalt eines \ac{llm} welcher halluzinierten Inhalte enthält, kann zu einigen Problemen führen. Entscheidend für die Tragweite der folgen ist die frühzeitige Erkennung dieser Inhalte. In dieser Arbeit Untersuchen wir dafür konkrete Möglichkeiten, ob und wie effektiv Nutzer*innen bei der Erkennung halluzinierten Inhalte unterstützt werden können.
+
+Ein weiteres konkretes Problem ist allerdings auch eine halluzinierte Antwort in einem vollautomatisierten Prozess. Basieren beispielsweise Verarbeitungsschritt auf einer generierten Antwort, führt dies gegebenenfalls zu einer falschen Aktion auf Basis der halluzinierten Antwort. Als Beispiel, ein autonomes Auto fährt auf einer Straße und halluziniert ein Fußgänger, welcher auf die Straße fällt und möchte diesem ausweichen und fährt deswegen leicht in den Gegenverkehr. Daraus resultiert ein gefährliches Szenario oder ein Unfall wegen eines fehlerhaft erkannten Fußgängers.
+Diese Probleme und Gefahren eines autonomen Prozesses wird in dieser Arbeit nicht weiter betrachtet, diese Arbeit fokussiert sich auf die Erkennbarkeit von halluziniert generierten Antworten von Endnutzern.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{images/Halluzination_userReliesOnInformation.png}
+    \caption{Halluzination user relies on Information \autocite[3]{leiserHILLHallucinationIdentifier2024}}
+    \label{fig:beispiel}
+\end{figure}
+
+\subsection{Halluzinationen erkennen?}
+\autocite{gogoulouCanLLMsDetect2025}

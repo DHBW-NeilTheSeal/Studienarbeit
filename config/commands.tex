@@ -1,0 +1,49 @@
+% !TEX root = ../main.tex
+
+% ==============================================
+% FORSCHUNGSHYPOTHESEN
+% ==============================================
+
+\newcounter{hypothesis}
+
+\renewcommand{\thehypothesis}{\ensuremath{H_{\arabic{hypothesis}}}}
+
+\providecommand{\hypothesisautorefname}{Hypothese}
+
+\newcommand{\hypothesis}[1]{%
+    \refstepcounter{hypothesis}%
+    \label{#1}%
+    \thehypothesis%
+}
+
+
+
+% ==================================================
+% EIGENE SPALTENTYPEN
+% ==================================================
+
+% Vertikale Linie mit individueller Breite
+\newcolumntype{x}[1]{%
+    !{\vrule width #1}%
+}
+
+% Linksbündige X-Spalte
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+% Zentrierte X-Spalte
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+% Rechtsbündige X-Spalte
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+
+% ==================================================
+% THEOREM-UMGEBUNGEN
+% ==================================================
+
+\theorembodyfont{\upshape}
+
+\newtheorem{satz}{Satz}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{beispiel}{Beispiel}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{hypothese}{Hypothese}[section]
