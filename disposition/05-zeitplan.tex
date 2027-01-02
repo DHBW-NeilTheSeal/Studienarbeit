@@ -1,4 +1,49 @@
 % !TEX root = ../disposition.tex
-
 \section{Zeitplan}
-
+\begin{figure}
+    \begin{center}
+    \begin{adjustbox}{angle=90, scale=1}
+        \begin{ganttchart}[y unit title=0.4cm,
+            y unit chart=0.5cm,
+            vgrid={{red, dotted}},
+            title label anchor/.style={below=-1.6ex},
+            title left shift=.05,
+            title right shift=-.05,
+            title height=1,
+            progress label text={},
+            bar height=0.7,
+            group right shift=0,
+            group top shift=.6,
+            group height=.3]{1}{26}
+            %labels
+            \gantttitle[title label font=\tiny]{15.01}{2} 
+            \gantttitle[title label font=\tiny]{15.01 bis 01.02}{4} 
+            \gantttitle[title label font=\tiny]{02.02 bis 01.03}{4} 
+            \gantttitle[title label font=\tiny]{02.03 bis 12.03}{4} 
+            \gantttitle[title label font=\tiny]{13.03 bis 15.03}{4} 
+            \gantttitle[title label font=\tiny]{16.03 bis 02.04}{4}
+            \gantttitle[title label font=\tiny]{03.04 bis 01.06}{4} \\
+            %tasks
+            \ganttbar[bar/.append style={fill=red}, bar label font=\normalsize\color{red}]{Abgabe: Dispositionspapier}{1}{2} \\
+            \ganttbar[bar/.append style={fill=orange}, bar label font=\small\color{orange}]{Fragen über die Kurzgeschichten finden}{3}{5} \\
+            \ganttbar[bar/.append style={fill=orange}, bar label font=\normalsize\color{orange}]{Fertigstellung der Umfrage}{4}{6} \\
+            \ganttbar[bar/.append style={fill=orange}, bar label font=\normalsize\color{orange}]{Beginn der Umfrage}{11}{15} \\
+            \ganttbar[bar/.append style={fill=blue}, bar label font=\normalsize\color{blue}]{Grundlagenabschnitt fertig}{1}{14} \\
+            \ganttbar[bar/.append style={fill=orange}, bar label font=\normalsize\color{orange}]{Auswertung der Umfrage}{17}{20} \\
+            \ganttbar[bar/.append style={fill=blue}, bar label font=\normalsize\color{blue}]{Diskussionsabschnitt fertig}{20}{24} \\
+            \ganttbar[bar/.append style={fill=red}, bar label font=\normalsize\color{red}]{Abgabe: Studienarbeit}{25}{26}
+            
+            %relations  
+            \ganttlink[link/.append style=orange]{elem1}{elem2}
+            \ganttlink[link/.append style=orange]{elem1}{elem4}
+            \ganttlink[link/.append style=orange]{elem2}{elem4}
+            \ganttlink[link/.append style=blue, link type=dr]{elem4}{elem7}
+            \ganttlink[link/.append style=orange, link type=dr]{elem3}{elem6} 
+            \ganttlink[link/.append style=blue]{elem6}{elem7} 
+            \ganttlink[link/.append style=orange, link type=dr]{elem5}{elem6} 
+        \end{ganttchart}
+    \end{adjustbox}
+    \end{center}
+    \caption{Gantt Chart}
+\end{figure}
+\newpage
